@@ -1,0 +1,1 @@
+alter table category alter column description drop not null;
