@@ -10,26 +10,32 @@ import java.util.UUID;
 public class CategoryService {
 
     private final CategoryRepository categoryRepository;
+    private final ProductRepository productRepository;
 
-    public CategoryService(CategoryRepository categoryRepository) {
+    public CategoryService(CategoryRepository categoryRepository, ProductRepository productRepository) {
         this.categoryRepository = categoryRepository;
+        this.productRepository = productRepository;
     }
 
+    @Transactional
     public CategoryResponse create(CategoryRequest categoryRequest) {
-       if (categoryRepository.existsByName(categoryRequest.name())) {
-            throw new DuplicateCategoryException(categoryRequest.name());
+        var categoryName = categoryRequest.name().trim();
+        var  categoryDescription = categoryRequest.description() != null ? categoryRequest.description().trim() : null;
+       if (categoryRepository.existsByName(categoryName)) {
+            throw new DuplicateCategoryException(categoryName);
         }
-        Category category = Category.of(categoryRequest.name().trim(), categoryRequest.description().trim());
-        Category savedCategory = categoryRepository.save(category);
-        return CategoryResponse.from(savedCategory);
+        Category category = Category.of(categoryName, categoryDescription);
+        return CategoryResponse.from(categoryRepository.save(category));
     }
 
+    @Transactional(readOnly = true)
     public List<CategoryResponse> findAll () {
         return categoryRepository.findAll().stream()
                 .map(CategoryResponse::from)
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public CategoryResponse findById (UUID id) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new CategoryNotFoundException(id));
@@ -40,21 +46,24 @@ public class CategoryService {
     public CategoryResponse update(UUID id, CategoryRequest categoryRequest) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new CategoryNotFoundException(id));
-        if (categoryRepository.existsByName(categoryRequest.name()) && !category.getName().equals(categoryRequest.name())) {
-            throw new DuplicateCategoryException(categoryRequest.name());
+        var categoryName = categoryRequest.name().trim();
+        var categoryDescription = categoryRequest.description() != null ? categoryRequest.description().trim() : null;
+        if (categoryRepository.existsByName(categoryName) && !category.getName().equals(categoryName)) {
+            throw new DuplicateCategoryException(categoryName);
         }
-        category.setName(categoryRequest.name().trim());
-        category.setDescription(categoryRequest.description().trim());
-        Category updatedCategory = categoryRepository.save(category);
-        return CategoryResponse.from(updatedCategory);
+        category.setName(categoryName);
+        if (categoryDescription != null) {
+            category.setDescription(categoryDescription);
+        }
+        return CategoryResponse.from(categoryRepository.save(category));
     }
 
     @Transactional
     public void delete(UUID id) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new CategoryNotFoundException(id));
-        if (categoryRepository.existsByProducts_Id(id)) {
-            throw new IllegalStateException("Cannot delete category with associated products.");
+        if (productRepository.existsByCategoryId(id)) {
+            throw new LinkedCategoryException(id);
         }
         categoryRepository.delete(category);
     }

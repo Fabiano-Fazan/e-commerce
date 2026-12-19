@@ -8,5 +8,4 @@ import java.util.UUID;
 public interface CategoryRepository extends JpaRepository<Category, UUID> {
     Optional<Category> findByName(String name);
     boolean existsByName(String name);
-    boolean existsByProducts_Id(UUID productId);
 }
