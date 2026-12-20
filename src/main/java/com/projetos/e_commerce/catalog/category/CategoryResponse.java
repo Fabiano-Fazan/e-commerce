@@ -1,4 +1,4 @@
-package com.projetos.e_commerce.catalog;
+package com.projetos.e_commerce.catalog.category;
 
 import java.time.Instant;
 import java.util.UUID;

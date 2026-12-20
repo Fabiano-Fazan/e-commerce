@@ -1,5 +1,7 @@
-package com.projetos.e_commerce.catalog;
+package com.projetos.e_commerce.catalog.category;
 
+import com.projetos.e_commerce.catalog.LinkedCategoryException;
+import com.projetos.e_commerce.catalog.product.ProductRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

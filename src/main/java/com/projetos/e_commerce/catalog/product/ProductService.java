@@ -1,5 +1,8 @@
-package com.projetos.e_commerce.catalog;
+package com.projetos.e_commerce.catalog.product;
 
+import com.projetos.e_commerce.catalog.category.Category;
+import com.projetos.e_commerce.catalog.category.CategoryNotFoundException;
+import com.projetos.e_commerce.catalog.category.CategoryRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

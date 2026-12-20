@@ -1,6 +1,10 @@
 package com.projetos.e_commerce.catalog;
 
 import com.projetos.e_commerce.TestcontainersConfiguration;
+import com.projetos.e_commerce.catalog.category.Category;
+import com.projetos.e_commerce.catalog.category.CategoryRepository;
+import com.projetos.e_commerce.catalog.product.Product;
+import com.projetos.e_commerce.catalog.product.ProductRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

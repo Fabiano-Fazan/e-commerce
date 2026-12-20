@@ -1,4 +1,4 @@
-package com.projetos.e_commerce.catalog;
+package com.projetos.e_commerce.catalog.product;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

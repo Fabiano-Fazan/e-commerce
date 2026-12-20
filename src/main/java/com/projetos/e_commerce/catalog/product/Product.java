@@ -1,5 +1,6 @@
-package com.projetos.e_commerce.catalog;
+package com.projetos.e_commerce.catalog.product;
 
+import com.projetos.e_commerce.catalog.category.Category;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
