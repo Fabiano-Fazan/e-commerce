@@ -62,8 +62,8 @@ public class ProductService {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
         product.setName(productRequest.name().trim());
-        product.setCostPrice(productRequest.price());
-        product.setPrice(productRequest.costPrice());
+        product.setCostPrice(productRequest.costPrice());
+        product.setPrice(productRequest.price());
         if (!product.getCategory().getId().equals(productRequest.categoryId())) {
             Category category = categoryRepository.findById(productRequest.categoryId())
                     .orElseThrow(() -> new CategoryNotFoundException(productRequest.categoryId()));
